@@ -1,0 +1,592 @@
+<!--
+Portfolio moderne, minimaliste, effet glassmorphisme.
+Background dark/blue glow + blocs transparents/frosted glass.
+Personnalise images, textes, liens très facilement !
+-->
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Portfolio - RAKOTOARIVONY Tianasoa Cedric</title>
+  <!-- Polices modernes : Inter + Montserrat -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+  <style>
+    /* =============================
+       VARIABLES PALETTE ET TYPO
+       ============================= */
+    :root {
+      --primary: #4262ff;
+      --accent: #dda0df;
+      --bg: #181824;
+      --text: #e9edfa;
+      --muted: #a0a7c7;
+      --badge-bg: #232a3b;
+      --badge-text: #9fc9fb;
+      --border-radius: 18px;
+      --font-title: 'Montserrat', sans-serif;
+      --font-main: 'Helvetica', Helvetica, sans-serif;
+    }
+
+    .bg-video{
+
+      position: absolute;
+      right: 0;
+      bottom: 0;
+      min-width: 100%;
+      min-height: 100%;
+      z-index: 0;
+      object-fit: cover;
+      filter:blur(50px);
+    }
+
+    body {
+      /* Image de fond glow fournie */
+      background: url('background.png');
+      background-size: 1600px 2000px;
+      object-fit: cover;
+      color: var(--text);
+      font-family: var(--font-main);
+      margin: 0;
+      line-height: 1.7;
+      font-size: 18px;
+      min-height: 120vh;
+      position: relative;
+      transition: background 0.3s;
+    }
+
+    .projects-list {
+  display: flex;
+  flex-direction: column;
+  gap: 38px;
+  margin-bottom: 24px;
+}
+
+.project-card-extended {
+  display: flex;
+  flex-wrap: wrap;
+  background: rgba(34,34,58,0.41); /* glass */
+  border-radius: var(--border-radius);
+  box-shadow: 0 8px 32px rgba(68,36,240,0.12);
+  border: 2px solid rgba(130,150,255,0.13);
+  backdrop-filter: blur(18px) saturate(1.15);
+  -webkit-backdrop-filter: blur(18px) saturate(1.15);
+  transition: box-shadow 0.24s, background 0.24s;
+}
+
+.project-image-block {
+  flex: 1 1 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px;
+}
+
+.project-screenshot {
+  max-width: 310px;
+  max-height: 180px;
+  border-radius: 15px;
+  box-shadow: 0 4px 18px rgba(34,34,58,0.32);
+  object-fit: cover;
+  background: #213;
+  border: 1.5px solid var(--primary);
+}
+
+.project-content-block {
+  flex: 2 1 350px;
+  padding: 24px 18px 24px 18px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.project-title {
+  font-family: var(--font-title);
+  font-size: 1.19em;
+  color: var(--primary);
+  margin-bottom: 9px;
+}
+
+.project-desc {
+  font-size: 1.03em;
+  color: var(--muted);
+  margin-bottom: 18px;
+}
+
+.github-btn {
+  display: inline-block;
+  padding: 10px 22px;
+  background: linear-gradient(97deg, var(--primary) 70%, var(--accent) 100%);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 13px;
+  box-shadow: 0 2px 13px rgba(40,46,76,0.18);
+  text-decoration: none;
+  font-size: 1em;
+  letter-spacing: .03em;
+  margin-top: 7px;
+  transition: background .18s, transform .18s, box-shadow .18s;
+}
+.github-btn:hover {
+  background: linear-gradient(90deg, var(--accent) 50%, var(--primary) 100%);
+  transform: scale(1.07);
+  box-shadow: 0 4px 22px rgba(68,36,240,0.14);
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .projects-list {
+    gap: 24px;
+  }
+  .project-card-extended {
+    flex-direction: column;
+    align-items: center;
+  }
+  .project-image-block, .project-content-block {
+    padding: 10px 4px;
+    width: 100%;
+  }
+  .project-screenshot {
+    max-width: 90vw;
+    max-height: 160px;
+  }
+}
+
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      transition: color .2s;
+    }
+    a:hover {
+      color: var(--accent);
+    }
+
+    /* =============================
+       GLASSMORPHISME
+       ============================= */
+    .glass {
+      background: rgba(27, 31, 52, 0.35);
+      border-radius: var(--border-radius);
+      box-shadow: 0 4px 40px rgba(50,70,120,0.23);
+      border: 1.5px solid rgba(130,150,255,0.11);
+      backdrop-filter: blur(16px) saturate(1.15);
+      -webkit-backdrop-filter: blur(16px) saturate(1.15);
+      transition: background .25s;
+    }
+
+    /* =============================
+       CONTAINER PRINCIPAL
+       ============================= */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 34px 12px 0 12px;
+    }
+
+    /* =============================
+       INTRODUCTION AVEC PHOTO + BIO
+       ============================= */
+    .intro {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 54px;
+      padding: 38px 18px 34px 18px;
+    }
+    .intro-photo {
+      width: 128px;
+      height: 128px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid var(--primary);
+      box-shadow: 0 2px 18px rgba(50,70,120,0.25);
+      margin-bottom: 18px;
+    }
+    .intro-name {
+      font-family: var(--font-title);
+      font-size: 2.2em;
+      color: var(--primary);
+      letter-spacing: .03em;
+      margin-bottom: 11px;
+    }
+    .intro-bio {
+      font-size: 1.09em;
+      color: white;
+      text-align: center;
+      max-width: 420px;
+      margin: 0 0 7px 0;
+    }
+
+    /* =============================
+       GRILLE DE PROJETS
+       ============================= */
+    .projects-section {
+      margin-bottom: 54px;
+      padding: 28px 14px 28px 14px;
+    }
+    .section-title {
+      font-family: var(--font-title);
+      font-size: 1.4em;
+      letter-spacing: .03em;
+      margin-bottom: 23px;
+      text-align: center;
+      color: var(--accent);
+    }
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 32px;
+    }
+    .project-card {
+      background: rgba(34,34,58,0.35); /* glass */
+      border-radius: var(--border-radius);
+      box-shadow: 0 2px 18px rgba(40,46,76,0.17);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      transition: box-shadow .22s, transform .22s;
+      border: 1.5px solid rgba(130,150,255,0.10);
+      backdrop-filter: blur(10px) saturate(1.07);
+      -webkit-backdrop-filter: blur(10px) saturate(1.07);
+    }
+    .project-card:hover {
+      box-shadow: 0 8px 30px rgba(68,36,240,0.19);
+      border-color: var(--primary);
+      transform: translateY(-4px) scale(1.03);
+      background: rgba(42,34,68,0.45); /* glass + foncé */
+    }
+    .project-img {
+      width: 100%;
+      height: 130px;
+      background: #32324a;
+      border-radius: 12px;
+      object-fit: cover;
+      margin-bottom: 10px;
+      transition: filter 0.21s;
+    }
+    .project-card:hover .project-img {
+      filter: brightness(.94) saturate(1.2);
+    }
+    .project-title {
+      font-family: var(--font-title);
+      font-size: 1.13em;
+      color: var(--primary);
+      margin: 0 0 5px 0;
+    }
+    .project-desc {
+      font-size: .97em;
+      color: var(--muted);
+      margin-bottom: 7px;
+    }
+    .project-link {
+      font-size: .96em;
+      font-weight: 600;
+      margin-top: auto;
+      padding-bottom: 2px;
+      border-bottom: 1px dashed var(--accent);
+    }
+
+    /* =============================
+       COMPÉTENCES / STACK TECHNIQUE
+       ============================= */
+    .skills-section {
+      margin-bottom: 56px;
+      padding: 30px 10px 28px 10px;
+      text-align: center;
+    }
+    .skills-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+    .skill-badge {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--badge-bg);
+      color: var(--badge-text);
+      border-radius: 14px;
+      padding: 8px 20px;
+      font-size: 1em;
+      font-weight: 600;
+      box-shadow: 0 2px 9px rgba(52,68,120,0.09);
+      transition: background .22s, color .2s;
+      cursor: pointer;
+    }
+    .skill-badge:hover {
+      background: var(--primary);
+      color: #fff;
+    }
+    .skill-logo {
+      width: 20px;
+      height: 20px;
+      display: inline-block;
+      object-fit: contain;
+      filter: grayscale(.1) brightness(.92);
+    }
+
+    /* =============================
+       CONTACT & RÉSEAUX SOCIAUX
+       ============================= */
+    .contact-section {
+      margin-bottom: 48px;
+      padding: 34px 16px;
+      text-align: center;
+    }
+    .contact-title {
+      font-family: var(--font-title);
+      font-size: 1.19em;
+      color: var(--primary);
+      margin-bottom: 17px;
+    }
+    .contact-email {
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 1.03em;
+      padding: 3px 10px;
+      background: #201c2c77;
+      border-radius: 14px;
+      margin-bottom: 14px;
+      display: inline-block;
+      box-shadow: 0 1px 7px rgba(60,60,128,0.11);
+    }
+    .socials {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .social-link {
+      background: rgba(34,34,68,0.33);
+      border-radius: 50%;
+      width: 44px;
+      height: 44px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 8px rgba(52,68,120,0.1);
+      transition: background .2s, box-shadow .2s;
+      border: 2px solid transparent;
+      backdrop-filter: blur(7px) saturate(1.05);
+      -webkit-backdrop-filter: blur(7px) saturate(1.05);
+    }
+    .social-link:hover {
+      background: var(--accent);
+      border-color: var(--primary);
+      box-shadow: 0 4px 12px rgba(120,80,220,0.11);
+      transform: scale(1.09);
+    }
+    .social-link svg {
+      width: 22px;
+      height: 22px;
+      fill: var(--text);
+      transition: fill .2s;
+    }
+    .social-link:hover svg {
+      fill: #fff;
+    }
+
+    /* =============================
+       FOOTER SIMPLE
+       ============================= */
+    footer {
+      background: rgba(24,24,36, .77);
+      color: var(--muted);
+      font-size: .98em;
+      text-align: center;
+      padding: 28px 0 16px 0;
+      margin-top: 54px;
+      border-radius: 0 0 22px 22px;
+      letter-spacing: .03em;
+      box-shadow: 0 2px 12px rgba(20,20,80,0.07);
+      backdrop-filter: blur(4px);
+    }
+    .footer-email {
+      color: var(--primary);
+      font-weight: 600;
+      margin: 0 7px;
+    }
+
+    /* =============================
+       RESPONSIVE MOBILE
+       ============================= */
+    @media (max-width: 700px) {
+      .container {
+        padding: 12px;
+      }
+      .projects-grid {
+        grid-template-columns: 1fr;
+        gap: 22px;
+      }
+      .skills-list {
+        gap: 10px;
+      }
+    }
+    @media (max-width: 500px) {
+      .intro-photo {
+        width: 85px;
+        height: 85px;
+      }
+      .section-title,
+      .contact-title {
+        font-size: 1.12em;
+      }
+      .intro {
+        padding: 20px 4px 10px 4px;
+      }
+      .projects-section,
+      .skills-section,
+      .contact-section {
+        padding: 10px 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===============================
+         SECTION INTRODUCTION GLASS
+         =============================== -->
+    <section class="intro glass">
+      <!-- Modifie l'url photo ou mets la tienne -->
+      <img src="Image.jpg" alt="Votre photo" class="intro-photo">
+      <div class="intro-name">RAKOTOARIVONY Tianasoa Cedric</div>
+      <div class="intro-bio">
+        Bienvenue sur mon portfolio ! Je suis un étudiant en informatique qui explore le monde du développement web avec enthousiasme. Découvrez mes projets et n'hésitez pas à me contacter.
+      </div>
+    </section>
+
+    <!-- ===============================
+         SECTION PROJETS
+         =============================== -->
+<section class="projects-section glass">
+  <div class="section-title">Mes réalisations</div>
+  <div class="projects-list">
+
+    <!-- ======= Projet 1 ======= -->
+    <div class="project-card-extended">
+      <div class="project-image-block">
+        <img src="capture1.png" alt="FinanSchool screenshot" class="project-screenshot">
+      </div>
+      <div class="project-content-block">
+        <div class="project-title">FinanSchool</div>
+        <div class="project-desc">Application complète de gestion financière pour les écoles, développée en Laravel & Vue.js. Génération d’états financiers, gestion des transactions et visualisation en temps réel.</div>
+      </div>
+    </div>
+
+    <!-- ======= Projet 2 ======= -->
+    <div class="project-card-extended">
+      <div class="project-image-block">
+        <img src="capture2.png" alt="BeatMaker Studio screenshot" class="project-screenshot">
+      </div>
+      <div class="project-content-block">
+        <div class="project-title">Extension de Frappe HR</div>
+         <div class="project-desc">
+      Module avancé pour la gestion RH connecté à Frappe HR.<br>
+      <b>Développé avec Spring Boot</b>, l’application interagit en temps réel via <b>REST API</b> pour synchroniser les données RH (employés, présence, fiche paie…). Idéal pour enrichir l’écosystème Frappe.
+    </div>
+              </div>
+    </div>
+
+    <div class="project-card-extended">
+      <div class="project-image-block">
+        <img src="capture4.png" alt="BeatMaker Studio screenshot" class="project-screenshot">
+      </div>
+      <div class="project-content-block">
+        <div class="project-title">Extension de ERPNEXT</div>
+         <div class="project-desc">
+      Module avancé pour la gestion ERP connecté à Frappe ERPNEXT.<br>
+      <b>Développé avec Spring Boot</b>, l’application interagit en temps réel via <b>REST API</b> pour synchroniser les données de ERPNEXT (fournisseurs, devis, commande, paiements…). Idéal pour enrichir l’écosystème Frappe.
+    </div>
+              </div>
+    </div>
+
+    <!-- ======= Projet 3 ======= -->
+    <div class="project-card-extended">
+      <div class="project-image-block">
+        <img src="capture3.png" alt="Dashboard Analytics screenshot" class="project-screenshot">
+      </div>
+      <div class="project-content-block">
+        <div class="project-title">Domes'Tiako</div>
+        <div class="project-desc">
+      Application web dédiée à la gestion des prestations d’agents d’entretien et femmes de ménage.<br>
+      Fonctionnalités : <b>réservation de services en ligne</b>, <b>tableau de bord</b> pour suivre l’activité et <b>calendrier intégré</b> pour la planification.<br>
+      Idéal pour les petites entreprises ou particuliers qui souhaitent organiser et automatiser la gestion du ménage & entretien.
+    </div>
+             </div>
+    </div>
+
+  </div>
+</section>
+
+
+    <!-- ===============================
+         SECTION COMPÉTENCES / STACK
+         =============================== -->
+ <section class="skills-section glass">
+  <div class="section-title">Compétences & Stack technique</div>
+  <div class="skills-list">
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg" alt="PHP" class="skill-logo">PHP</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-plain.svg" alt="Laravel" class="skill-logo">Laravel</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/java/java-original.svg" alt="Java" class="skill-logo">Java</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/spring/spring-original.svg" alt="Spring Boot" class="skill-logo">Spring Boot</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/python/python-original.svg" alt="Python" class="skill-logo">Python</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/html5/html5-original.svg" alt="HTML5" class="skill-logo">HTML5</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg" alt="CSS3" class="skill-logo">CSS3</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/javascript/javascript-original.svg" alt="JavaScript" class="skill-logo">JavaScript</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React Native" class="skill-logo">React Native</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/react/react-original.svg" alt="React.js" class="skill-logo">React.js</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/vuejs/vuejs-original.svg" alt="Vue.js" class="skill-logo">Vue.js</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/oracle/oracle-original.svg" alt="Oracle" class="skill-logo">Oracle</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postgresql/postgresql-original.svg" alt="PostgreSQL" class="skill-logo">PostgreSQL</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/mysql/mysql-original.svg" alt="MySQL" class="skill-logo">MySQL</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/firebase/firebase-plain.svg" alt="Firebase" class="skill-logo">Firebase</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/postman/postman-original.svg" alt="Postman" class="skill-logo">Postman</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/github/github-original.svg" alt="GitHub" class="skill-logo">GitHub</span>
+    <span class="skill-badge"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon/icons/docker/docker-original.svg" alt="Docker" class="skill-logo">Docker</span>
+  </div>
+</section>
+
+
+    <!-- ===============================
+         CONTACT / RÉSEAUX SOCIAUX
+         =============================== -->
+    <section class="contact-section glass">
+      <div class="contact-title">Contact</div>
+      <div class="contact-email">rtctianasoacedric@gmail.com</div>
+      <div class="contact-email">+261 32 46 629 67</div>
+      <div class="socials">
+        <!-- Icône GitHub -->
+        <a href="https://github.com/tianasoaCedric" class="social-link" target="_blank" title="GitHub">
+          <svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-3.16 19.47c.5.09.68-.22.68-.49v-1.7c-2.79.61-3.38-1.35-3.38-1.35-.45-1.15-1.09-1.46-1.09-1.46-.89-.6.07-.58.07-.58 1 .07 1.52 1 1.52 1 .88 1.51 2.31 1.07 2.88.82.09-.64.34-1.07.62-1.32-2.23-.25-4.57-1.12-4.57-5A3.91 3.91 0 015.65 7.16 3.63 3.63 0 015.82 4s.85-.27 2.78 1.05a9.56 9.56 0 015.04 0C16.15 3.73 17 4 17 4a3.63 3.63 0 01.17 3.16A3.91 3.91 0 0119 9.13c0 3.89-2.34 4.72-4.58 5a2.57 2.57 0 01.73 2v2.93c0 .27.18.59.69.49A10 10 0 0012 2"></path></svg>
+        </a>
+        <!-- Icône Instagram -->
+        <a href="https://instagram.com/ce_diiii" class="social-link" target="_blank" title="Instagram">
+          <svg viewBox="0 0 24 24"><path d="M7.5 2A5.5 5.5 0 002 7.5v9A5.5 5.5 0 007.5 22h9a5.5 5.5 0 005.5-5.5v-9A5.5 5.5 0 0016.5 2h-9zm0 2h9A3.5 3.5 0 0120 7.5v9a3.5 3.5 0 01-3.5 3.5h-9A3.5 3.5 0 014 16.5v-9A3.5 3.5 0 017.5 4zm4.5 2.5a4.5 4.5 0 100 9 4.5 4.5 0 000-9zm0 2A2.5 2.5 0 1112 15a2.5 2.5 0 010-5zm5.75-.75a1 1 0 11-2 0 1 1 0 012 0z"></path></svg>
+        </a>
+        <!-- Icône Pinterest -->
+        <a href="https://linkedin.com/in/cédric-rakotoarivony-5b24b1341" class="social-link" target="_blank" title="LinkedIn">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.049c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <!-- Icône Email -->
+        <a href="mailto:rtctianasoacedric@gmail.com.com" class="social-link" title="Email">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 012 2v12a2 2 0 01-2 2H4a2 2 0 01-2-2V6a2 2 0 012-2zm2 2v.01L12 13 18 6.01V6H6zm16 14V6a2 2 0 00-2-2H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2z"></path></svg>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===============================
+       FOOTER ARTISTIQUE SIMPLE GLASS
+       =============================== -->
+  <footer class="glass">
+    Let’s connect! <span class="footer-email">rtctianasoacedric@gmail.com.com</span>
+    &mdash; Portfolio par RAKOTOARIVONY Tianasoa Cedric
+  </footer>
+</body>
+</html>
